@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keindahan Kota Pontianak</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: 
+          linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+          ),
+          url("kota pontianak.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        background-color: rgba(27, 108, 168, 0.9);
+        color: white;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar .logo {
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: 0.3s;
+      }
+
+      .navbar ul li a:hover {
+        background-color: #ffd166;
+        color: #1b6ca8;
+      }
+
+      .content,
+      .content-ikon,
+      .content-wisata,
+      .content-budaya {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        max-width: 800px;
+        margin: 40px auto;
+        border-radius: 12px;
+        line-height: 1.8;
+        font-size: 18px;
+        text-align: justify;
+      }
+
+      .content h2,
+      .content-ikon h2,
+      .content-wisata h2,
+      .content-budaya h2 {
+        color: #1b6ca8;
+      }
+
+      footer {
+        background-color: rgba(27, 108, 168, 0.95);
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+        color: white;
+      }
+
+      .jam-digital {
+        background-color: #0a3d62;
+        padding: 8px 14px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: bold;
+        color: #fff;
+      }
+
+      .jam-digital .tanggal {
+        font-size: 12px;
+      }
+
+      .jam-digital .waktu {
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="navbar">
+      <div class="logo">KOTA PONTIANAK</div>
+        
+      <ul>
+        <li><a href="#Beranda">Beranda</a></li>
+        <li><a href="#Ikon">Ikon Kota</a></li>
+        <li><a href="#Wisata">Wisata</a></li>
+      </ul>
+
+      <div class="jam-digital">
+        <div class="tanggal" id="tanggal"></div>
+        <div class="waktu" id="jam"></div>
+      </div>
+    </div>
+        
+    <div id="Beranda" class="content">
+      <h2>Keindahan Kota Pontianak</h2>
+      <p>
+        Kota Pontianak memiliki <b>keindahan yang khas</b> karena dilalui langsung oleh garis Khatulistiwa, menjadikannya satu-satunya kota di Indonesia dengan fenomena alam tanpa bayangan pada waktu tertentu. Keindahan Pontianak juga terlihat dari Sungai Kapuas yang membelah kota dan menjadi pusat aktivitas masyarakat, dipadu dengan suasana kota yang tenang, kuliner khas yang beragam, serta keragaman budaya Melayu, Dayak, dan Tionghoa yang hidup berdampingan harmonis.
+      </p>
+
+    </div>
+
+    <div id="Ikon" class="content-ikon">
+      <h2>Ikon Kota Pontianak</h2>
+      <p>
+        Tugu Khatulistiwa menjadi simbol dunia yang hanya dimiliki sedikit kota
+        di dunia.
+      </p>
+      <img src="tugu khatulistiwa.jpg">
+
+      <p>
+        Sungai Kapuas menjadi ikon utama kota, sungai terpanjang di Indonesia
+        yang menopang kehidupan masyarakat Pontianak.
+      </p>
+      <img src="sungai kapuas.jpg">
+    </div>
+
+    <div id="Wisata" class="content-wisata">
+      <h2>Wisata Alam yang Biasa di Kunjungi</h2>
+      <p>
+        - Sungai Kapuas & Waterfront  
+        <br />- Jembatan Kapuas  
+        <br />- Keraton Kadariah  
+        <br />- Masjid Jami
+      </p>
+    </div>
+
+
+    <footer>© salwa syarika</footer>
+
+    <script>
+      function updateJam() {
+        const now = new Date();
+        let jam = String(now.getHours()).padStart(2, "0");
+        let menit = String(now.getMinutes()).padStart(2, "0");
+        let detik = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById("jam").innerHTML =
+          jam + ":" + menit + ":" + detik + " WIB";
+
+        const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+                       "Juli","Agustus","September","Oktober","November","Desember"];
+
+        document.getElementById("tanggal").innerHTML =
+          hari[now.getDay()] + ", " +
+          now.getDate() + " " +
+          bulan[now.getMonth()] + " " +
+          now.getFullYear();
+      }
+
+      setInterval(updateJam, 1000);
+      updateJam();
+    </script>
+  </body>
+</html>
